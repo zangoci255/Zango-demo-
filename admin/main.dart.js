@@ -110520,7 +110520,7 @@ return A.C($async$il,r)}}
 A.a7K.prototype={
 $0(){var s=0,r=A.D(t.J_),q,p=this,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a
 var $async$$0=A.E(function(a0,a1){if(a0===1)return A.A(a1,r)
-for(;;)switch(s){case 0:b=p.a.a.js("shops").pD("id, name, type, status, strikes, created_at, shop_docs(docs), profiles(first_name, phone, commune)")
+for(;;)switch(s){case 0:b=p.a.a.js("shops").pD("id, name, type, status, strikes, created_at, shop_docs(docs), proprio:profiles!owner_id(first_name, phone, commune)")
 a=p.b
 if(a!=="toutes")b=b.qK("status",a)
 s=3
@@ -110536,13 +110536,13 @@ g=A.m6(l.h(0,"strikes"))
 g=g==null?null:B.e.dS(g)
 if(g==null)g=0
 f=A.Ch(A.aR(l.h(0,"created_at"))).PD()
-e=m.a(l.h(0,"profiles"))
+e=m.a(l.h(0,"proprio"))
 e=A.bE(e==null?null:e.h(0,"first_name"))
 if(e==null)e="?"
-d=m.a(l.h(0,"profiles"))
+d=m.a(l.h(0,"proprio"))
 d=A.bE(d==null?null:d.h(0,"phone"))
 if(d==null)d=""
-c=m.a(l.h(0,"profiles"))
+c=m.a(l.h(0,"proprio"))
 a.push(new A.kV(k,j,i,h,g,f,e,d,A.bE(c==null?null:c.h(0,"commune")),A.b1o(l.h(0,"shop_docs"))))}q=a
 s=1
 break
