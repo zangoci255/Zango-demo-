@@ -34,14 +34,21 @@
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Zango">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <meta name="theme-color" content="#14102A">
+  <!-- Clair ou sombre selon le réglage du téléphone : la barre du navigateur et le fond d'attente suivent. -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+  <style>
+    html, body { margin: 0; background: #FFFFFF; }
+    @media (prefers-color-scheme: dark) { html, body { background: #0A0A0A; } }
+  </style>
   <title>Zango</title>
   <link rel="manifest" href="manifest.json">
 </head>
@@ -54,6 +61,6 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js?v=fa6bed82d7" async></script>
+  <script src="flutter_bootstrap.js?v=d78fa579b9" async></script>
 </body>
 </html>
