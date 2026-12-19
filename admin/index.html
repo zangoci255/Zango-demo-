@@ -61,6 +61,36 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <!--
+    Taille du texte : l'app suit le réglage de l'iPhone (Réglages > Affichage et luminosité > Taille du texte).
+    Safari ne le donne pas à Flutter ; on le lit avec la police système « -apple-system-body » (17 px = réglage normal),
+    puis on règle la taille de texte de la page (sa racine) : Flutter la reprend tout seul, et la suit quand elle change.
+    Ne fait rien ailleurs que sur iPhone / iPad (sur ordinateur, Flutter lit déjà la taille de texte du navigateur).
+  -->
+  <script>
+    (function () {
+      var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!iphone) return;
+      function suivreLaTailleDuTexte() {
+        try {
+          var sonde = document.createElement('span');
+          sonde.style.font = '-apple-system-body';
+          if (!sonde.style.font) return; // police non reconnue : on laisse tel quel
+          sonde.style.cssText += ';position:absolute;visibility:hidden;pointer-events:none';
+          sonde.textContent = 'x';
+          document.documentElement.appendChild(sonde);
+          var px = parseFloat(getComputedStyle(sonde).fontSize);
+          document.documentElement.removeChild(sonde);
+          if (px >= 10 && px <= 80) document.documentElement.style.fontSize = (16 * px / 17) + 'px';
+        } catch (e) {}
+      }
+      suivreLaTailleDuTexte();
+      // Au retour des Réglages (ou d'une autre appli), on relit.
+      document.addEventListener('visibilitychange', suivreLaTailleDuTexte);
+      window.addEventListener('pageshow', suivreLaTailleDuTexte);
+      window.addEventListener('focus', suivreLaTailleDuTexte);
+    })();
+  </script>
   <script src="flutter_bootstrap.js?v=d7014bcc51" async></script>
 </body>
 </html>
