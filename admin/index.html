@@ -91,6 +91,29 @@
       window.addEventListener('focus', suivreLaTailleDuTexte);
     })();
   </script>
-  <script src="flutter_bootstrap.js?v=0777dbac84" async></script>
+  <!--
+    Le Z « sourire » rose pendant que l'app se charge : le même dessin et le même rose que `ChargementZango` dans l'app
+    (le Z se dessine, reste entier un instant, puis s'efface en laissant le sourire). Il disparaît dès que le premier écran
+    de l'app est dessiné. Si on change le rose du logo (`ZCouleurs.roseLogo`), le changer ici aussi (#F08FCF).
+  -->
+  <style>
+    #chargement-zango { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    #chargement-zango svg { width: 72px; height: 72px; overflow: visible; }
+    #chargement-zango path { fill: none; stroke: #F08FCF; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 100 100; stroke-dashoffset: 101; animation: zango-trace 1.7s infinite; }
+    @keyframes zango-trace { 0% { stroke-dashoffset: 101; } 55% { stroke-dashoffset: 0; } 65% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -101; } }
+    /* « Réduire les animations » : le Z reste entier et immobile. */
+    @media (prefers-reduced-motion: reduce) { #chargement-zango path { animation: none; stroke-dashoffset: 0; } }
+  </style>
+  <div id="chargement-zango" role="status" aria-label="Chargement">
+    <svg viewBox="18.35 20.85 63.3 63.3" aria-hidden="true"><path pathLength="100" d="M31 34 H66 L36 61 C48 75 66 72 69 59"/></svg>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var z = document.getElementById('chargement-zango');
+      if (z && z.parentNode) z.parentNode.removeChild(z);
+    });
+  </script>
+  <script src="flutter_bootstrap.js?v=adf3d33ce5" async></script>
 </body>
 </html>
