@@ -92,22 +92,27 @@
     })();
   </script>
   <!--
-    Le Z « sourire » rose pendant que l'app se charge : le même dessin et le même rose que `ChargementZango` dans l'app
-    (le Z se dessine, reste entier un instant, puis s'efface en laissant le sourire). Il disparaît dès que le premier écran
-    de l'app est dessiné. TRANSITOIRE : le Z « sourire » disparaît partout (charte graphique, étape J3 de `docs/roadmap.md`).
-    En attendant, il prend le Rose bonbon de la charte (`ZCouleurs.roseBonbon`, #FF8AD0) : si ce rose change, le changer ici aussi.
+    Le verre de la charte pendant que l'app se charge : le même dessin, le même rose et la même durée que
+    `ChargementZango` dans l'app (le rose monte, reste plein un instant, puis redescend). Il disparaît dès que le premier
+    écran de l'app est dessiné. Le trait est d'Encre (blanc en mode noir), le rose est `ZCouleurs.roseBonbon` (#FF8AD0) :
+    si une couleur change dans l'app, la changer ici aussi.
   -->
   <style>
-    #chargement-zango { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    #chargement-zango { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: #17131C; }
+    @media (prefers-color-scheme: dark) { #chargement-zango { color: #FFFFFF; } }
     #chargement-zango svg { width: 72px; height: 72px; overflow: visible; }
-    #chargement-zango path { fill: none; stroke: #FF8AD0; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round;
-      stroke-dasharray: 100 100; stroke-dashoffset: 101; animation: zango-trace 1.7s infinite; }
-    @keyframes zango-trace { 0% { stroke-dashoffset: 101; } 55% { stroke-dashoffset: 0; } 65% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -101; } }
-    /* « Réduire les animations » : le Z reste entier et immobile. */
-    @media (prefers-reduced-motion: reduce) { #chargement-zango path { animation: none; stroke-dashoffset: 0; } }
+    #chargement-zango .contour { fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linejoin: round; }
+    #chargement-zango .rose { fill: #FF8AD0; animation: zango-niveau 1.7s infinite cubic-bezier(.65, 0, .35, 1); }
+    @keyframes zango-niveau { 0% { transform: translateY(23.12px); } 50%, 62% { transform: translateY(0); } 100% { transform: translateY(23.12px); } }
+    /* « Réduire les animations » : le verre reste rempli à moitié, immobile. */
+    @media (prefers-reduced-motion: reduce) { #chargement-zango .rose { animation: none; transform: translateY(11.56px); } }
   </style>
   <div id="chargement-zango" role="status" aria-label="Chargement">
-    <svg viewBox="18.35 20.85 63.3 63.3" aria-hidden="true"><path pathLength="100" d="M31 34 H66 L36 61 C48 75 66 72 69 59"/></svg>
+    <svg viewBox="0 0 50 50" aria-hidden="true">
+      <defs><clipPath id="verre-zango"><path d="M7.09 13.44 H42.91 A18.50 18.50 0 1 1 7.09 13.44 Z"/></clipPath></defs>
+      <g clip-path="url(#verre-zango)"><rect class="rose" x="0" y="13.44" width="50" height="23.12"/></g>
+      <path class="contour" d="M7.09 13.44 H42.91 A18.50 18.50 0 1 1 7.09 13.44 Z"/>
+    </svg>
   </div>
   <script>
     window.addEventListener('flutter-first-frame', function () {
@@ -115,6 +120,6 @@
       if (z && z.parentNode) z.parentNode.removeChild(z);
     });
   </script>
-  <script src="flutter_bootstrap.js?v=4882896118" async></script>
+  <script src="flutter_bootstrap.js?v=a4c7da9cd4" async></script>
 </body>
 </html>
