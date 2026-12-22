@@ -18,6 +18,8 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <!-- La page fait la largeur du téléphone dès la première image (sinon l'ouverture s'affiche toute petite). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Zango — la mode d'Abidjan">
 
   <!--
@@ -36,18 +38,19 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Zango">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" href="icons/Icon-iphone-180.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <!-- Clair ou sombre selon le réglage du téléphone : la barre du navigateur et le fond d'attente suivent. -->
+  <!-- L'ouverture est toute rose (maquette, écran A01). Dès que l'app est prête, la barre du navigateur et le fond de la
+       page reprennent la couleur du mode du téléphone, blanc ou encre (voir le script plus bas). -->
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FF8AD0">
   <style>
-    html, body { margin: 0; background: #FFFFFF; }
-    @media (prefers-color-scheme: dark) { html, body { background: #0A0A0A; } }
+    html, body { margin: 0; background: #FF8AD0; }
+    html.prete, html.prete body { background: #FFFFFF; }
+    @media (prefers-color-scheme: dark) { html.prete, html.prete body { background: #17131C; } }
   </style>
   <title>Zango</title>
   <link rel="manifest" href="manifest.json">
@@ -92,34 +95,35 @@
     })();
   </script>
   <!--
-    Le verre de la charte pendant que l'app se charge : le même dessin, le même rose et la même durée que
-    `ChargementZango` dans l'app (le rose monte, reste plein un instant, puis redescend). Il disparaît dès que le premier
-    écran de l'app est dessiné. Le trait est d'Encre (blanc en mode noir), le rose est `ZCouleurs.roseBonbon` (#FF8AD0) :
-    si une couleur change dans l'app, la changer ici aussi.
+    L'ouverture : le « o » d'encre au milieu du rose, la même image que `EcranOuverture` dans l'app (132 px), qui prend sa
+    place sans que rien ne bouge. Si le réseau est lent, trois points de couture s'allument dessous l'un après l'autre.
   -->
   <style>
-    #chargement-zango { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: #17131C; }
-    @media (prefers-color-scheme: dark) { #chargement-zango { color: #FFFFFF; } }
-    #chargement-zango svg { width: 72px; height: 72px; overflow: visible; }
-    #chargement-zango .contour { fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linejoin: round; }
-    #chargement-zango .rose { fill: #FF8AD0; animation: zango-niveau 1.7s infinite cubic-bezier(.65, 0, .35, 1); }
-    @keyframes zango-niveau { 0% { transform: translateY(23.12px); } 50%, 62% { transform: translateY(0); } 100% { transform: translateY(23.12px); } }
-    /* « Réduire les animations » : le verre reste rempli à moitié, immobile. */
-    @media (prefers-reduced-motion: reduce) { #chargement-zango .rose { animation: none; transform: translateY(11.56px); } }
+    #ouverture-zango { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #FF8AD0; pointer-events: none; transition: opacity .24s; }
+    #ouverture-zango svg { position: absolute; top: 50%; left: 50%; width: 132px; height: 132px; margin: -66px 0 0 -66px; }
+    #ouverture-zango div { position: absolute; top: calc(50% + 108px); left: 50%; width: 54px; height: 4px; margin-left: -27px; }
+    #ouverture-zango i { float: left; width: 10px; height: 4px; margin: 0 4px; border-radius: 2px; background: #17131C; opacity: .25; animation: couture 1.5s infinite steps(1); }
+    #ouverture-zango i:nth-child(2) { animation-delay: .5s; }
+    #ouverture-zango i:nth-child(3) { animation-delay: 1s; }
+    @keyframes couture { 0% { opacity: 1; } 33.3%, 100% { opacity: .25; } }
+    @media (prefers-reduced-motion: reduce) { #ouverture-zango { transition: none; } #ouverture-zango i { animation: none; } }
   </style>
-  <div id="chargement-zango" role="status" aria-label="Chargement">
-    <svg viewBox="0 0 50 50" aria-hidden="true">
-      <defs><clipPath id="verre-zango"><path d="M7.09 13.44 H42.91 A18.50 18.50 0 1 1 7.09 13.44 Z"/></clipPath></defs>
-      <g clip-path="url(#verre-zango)"><rect class="rose" x="0" y="13.44" width="50" height="23.12"/></g>
-      <path class="contour" d="M7.09 13.44 H42.91 A18.50 18.50 0 1 1 7.09 13.44 Z"/>
-    </svg>
+  <div id="ouverture-zango" role="status" aria-label="Zango s’ouvre">
+    <svg viewBox="0 0 132 132" aria-hidden="true"><path fill="#17131C" fill-rule="evenodd" d="M66 0a66 66 0 1 0 0 132a66 66 0 1 0 0-132ZM33.37 57.75H98.63A33.66 33.66 0 1 1 33.37 57.75Z"/></svg>
+    <div><i></i><i></i><i></i></div>
   </div>
   <script>
     window.addEventListener('flutter-first-frame', function () {
-      var z = document.getElementById('chargement-zango');
-      if (z && z.parentNode) z.parentNode.removeChild(z);
+      document.documentElement.className = 'prete';
+      var sombre = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+      var barre = document.querySelector('meta[name="theme-color"]');
+      if (barre && barre.content.toUpperCase() === '#FF8AD0') barre.content = sombre ? '#17131C' : '#FFFFFF';
+      var o = document.getElementById('ouverture-zango');
+      if (!o) return;
+      o.style.opacity = 0;
+      setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 260);
     });
   </script>
-  <script src="flutter_bootstrap.js?v=b8265519dc" async></script>
+  <script src="flutter_bootstrap.js?v=8f5e2101af" async></script>
 </body>
 </html>
