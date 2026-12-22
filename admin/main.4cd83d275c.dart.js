@@ -33289,7 +33289,7 @@ _.e=c
 _.a=d},
 bil(a){return B.b.nl(B.uD,new A.aPn(a),new A.aPo())},
 wd(a){var s,r,q=B.h.k(Math.abs(a)),p=a<0?"-":"",o=new A.cu(p)
-for(s=q.length,r=0;r<s;++r){if(r>0&&B.h.bG(s-r,3)===0)p=o.a=p+"\u202f"
+for(s=q.length,r=0;r<s;++r){if(r>0&&B.h.bG(s-r,3)===0)p=o.a=p+"\xa0"
 p+=q[r]
 o.a=p}return o.k(0)+" F"},
 SI:function SI(a,b){this.a=a
