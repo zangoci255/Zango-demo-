@@ -33291,7 +33291,7 @@ bil(a){return B.b.nl(B.uD,new A.aPn(a),new A.aPo())},
 wd(a){var s,r,q=B.h.k(Math.abs(a)),p=a<0?"-":"",o=new A.cu(p)
 for(s=q.length,r=0;r<s;++r){if(r>0&&B.h.bG(s-r,3)===0)p=o.a=p+"\xa0"
 p+=q[r]
-o.a=p}return o.k(0)+" F"},
+o.a=p}return o.k(0)},
 SI:function SI(a,b){this.a=a
 this.b=b},
 e9:function e9(a,b){this.a=a
@@ -112907,7 +112907,7 @@ n=b.as
 if(n>0){m=n>1?"s":""
 m=" \xb7 "+n+" faux code"+m
 n=m}else n=""
-i.push(A.aL("Caution re\xe7ue : "+h+" \xb7 Plafond : "+f+" \xb7 Niveau "+b.Q+" \xb7 "+s+" livraison"+r+n,j,j,j,A.bC(j,j,$.am.x,j,j,j,j,j,j,j,j,13,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j))}if(g==="refused"){h=b.ax
+i.push(A.aL("Caution re\xe7ue : "+(h+" F")+" \xb7 Plafond : "+(f+" F")+" \xb7 Niveau "+b.Q+" \xb7 "+s+" livraison"+r+n,j,j,j,A.bC(j,j,$.am.x,j,j,j,j,j,j,j,j,13,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j))}if(g==="refused"){h=b.ax
 h=(h==null?"":h).length!==0}else h=!1
 if(h)i.push(A.aL("Raison du refus : "+A.j(b.ax),j,j,j,A.bC(j,j,$.am.Q,j,j,j,j,j,j,j,j,13,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j))
 i.push(B.ci)
@@ -113096,7 +113096,7 @@ r=$.am
 q=i.length===0?A.et(A.aiT(j.a,k,50),k,k):A.kC(k,A.xJ(B.b.gS(i),k,new A.asX(j),B.ix,k,k),B.am,!1,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k,new A.asY(a,i),k,k,k,k,k,k,k,k,k,!1,B.cf)
 r=A.D2(s,A.hE(k,q,B.F,r.b,k,k,k,140,k,k,k,k,120),B.bi)
 q=A.aL(b.b,k,k,k,A.P(a).ok.w,k,k)
-s=A.aL(A.wd(b.d),k,k,k,A.bC(k,k,$.am.y,k,k,k,k,k,k,k,k,18,k,k,B.ca,k,k,!0,k,k,k,k,k,k,k,k),k,k)
+s=A.aL(A.wd(b.d)+" F",k,k,k,A.bC(k,k,$.am.y,k,k,k,k,k,k,k,k,18,k,k,B.ca,k,k,!0,k,k,k,k,k,k,k,k),k,k)
 p=b.f
 o=p>0
 p=o?" \xb7 "+p+" refus":""
@@ -113222,7 +113222,7 @@ A.aKY.prototype={
 $0(){return this.a.d="all"},
 $S:0}
 A.aL1.prototype={
-$3(a,b,c){var s,r=null,q=t.p,p=A.ct(A.b([A.dt(A.aL(b.e+" \xb7 commande "+b.b,r,r,r,A.P(a).ok.w,r,r),1),A.aL(A.wd(b.c),r,r,r,A.bC(r,r,$.am.y,r,r,r,r,r,r,r,r,18,r,r,B.ca,r,r,!0,r,r,r,r,r,r,r,r),r,r)],q),B.N,B.y,B.J,0),o=A.b([new A.en("Sur "+b.d,r,r,r)],q),n=b.f
+$3(a,b,c){var s,r=null,q=t.p,p=A.ct(A.b([A.dt(A.aL(b.e+" \xb7 commande "+b.b,r,r,r,A.P(a).ok.w,r,r),1),A.aL(A.wd(b.c)+" F",r,r,r,A.bC(r,r,$.am.y,r,r,r,r,r,r,r,r,18,r,r,B.ca,r,r,!0,r,r,r,r,r,r,r,r),r,r)],q),B.N,B.y,B.J,0),o=A.b([new A.en("Sur "+b.d,r,r,r)],q),n=b.f
 if(n!=null)o.push(new A.en(n,r,r,r))
 n=b.x==="a_payer"
 if(n&&b.w)o.push(new A.en("En retard",$.am.as,r,r))
@@ -113254,7 +113254,7 @@ $S:2}
 A.aOv.prototype={
 $1(a){var s,r=null,q=A.bA(a,B.ez,t.w).w,p=A.aL("Remboursement pay\xe9",r,r,r,A.P(a).ok.r,r,r),o=this.a,n=A.wd(o.c),m=o.f
 if(m==null)m="de l\u2019achat"
-m=A.aL(n+" sur "+o.d+", au num\xe9ro "+m+". \xc9cris la r\xe9f\xe9rence du virement : elle ne peut servir qu\u2019une fois.",r,r,r,A.bC(r,r,$.am.x,r,r,r,r,r,r,r,r,r,r,r,r,r,r,!0,r,r,r,r,r,r,r,r),r,r)
+m=A.aL(n+" F sur "+o.d+", au num\xe9ro "+m+". \xc9cris la r\xe9f\xe9rence du virement : elle ne peut servir qu\u2019une fois.",r,r,r,A.bC(r,r,$.am.x,r,r,r,r,r,r,r,r,r,r,r,r,r,r,!0,r,r,r,r,r,r,r,r),r,r)
 o=this.b
 n=A.ax6(o,B.So,60,1,r,r)
 s=$.am
@@ -113375,7 +113375,7 @@ $0(){return this.a.d="all"},
 $S:0}
 A.aKi.prototype={
 $3(a,b,c){var s,r,q=null,p=t.p,o=A.b([A.dt(A.aL(b.r,q,q,q,A.P(a).ok.r,q,q),1)],p),n=b.at
-if(n!=null)o.push(A.aL(A.wd(n),q,q,q,A.bC(q,q,$.am.y,q,q,q,q,q,q,q,q,18,q,q,B.ca,q,q,!0,q,q,q,q,q,q,q,q),q,q))
+if(n!=null)o.push(A.aL(A.wd(n)+" F",q,q,q,A.bC(q,q,$.am.y,q,q,q,q,q,q,q,q,18,q,q,B.ca,q,q,!0,q,q,q,q,q,q,q,q),q,q))
 o=A.ct(o,B.N,B.y,B.J,0)
 n=A.b([new A.en("Commande "+b.b,q,q,q)],p)
 s=b.ax
@@ -113416,7 +113416,7 @@ for(;;)switch(s){case 0:o=p.a
 n=p.b
 m=n.at
 s=3
-return A.o(A.b0J(o,"Rembourser",m==null?"Le client r\xe9cup\xe8re son argent. Le vendeur n\u2019est pas pay\xe9.":"Le client r\xe9cup\xe8re "+A.wd(m)+". Le vendeur n\u2019est pas pay\xe9.","Rembourser le client"),$async$$0)
+return A.o(A.b0J(o,"Rembourser",m==null?"Le client r\xe9cup\xe8re son argent. Le vendeur n\u2019est pas pay\xe9.":"Le client r\xe9cup\xe8re "+(A.wd(m)+" F")+". Le vendeur n\u2019est pas pay\xe9.","Rembourser le client"),$async$$0)
 case 3:l=b
 if(l==null||o.e==null){s=1
 break}s=4
@@ -115136,7 +115136,7 @@ s=new A.fB(s.w,B.ou,"L\u2019\xe9quipe d\xe9cide. L\u2019argent reste bloqu\xe9."
 break
 case 1:s=$.am
 r=k.Q
-r=r>0?"Rembours\xe9 : "+A.wd(r)+" (mode test)":"Rembours\xe9 (mode test)"
+r=r>0?"Rembours\xe9 : "+(A.wd(r)+" F")+" (mode test)":"Rembours\xe9 (mode test)"
 r=new A.fB(s.ax,B.ej,r)
 s=r
 break
