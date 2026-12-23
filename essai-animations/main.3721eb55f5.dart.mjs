@@ -334,7 +334,12 @@ class CompiledApp {
       MP: (x0,x1) => { x0.pitch = x1 },
       MQ: x0 => x0.fontManifest,
       N: o => String(o),
-      NB: x0 => new Uint16Array(x0),
+      NB: (jsArray, jsArrayOffset, wasmArray, wasmArrayOffset, length) => {
+        const getValue = dartInstance.exports.$wasmI16ArrayGet;
+        for (let i = 0; i < length; i++) {
+          jsArray[jsArrayOffset + i] = getValue(wasmArray, wasmArrayOffset + i);
+        }
+      },
       NC: (o, start, length) => new Uint8Array(o.buffer, o.byteOffset + start, length),
       ND: (x0,x1,x2) => x0.setAttribute(x1,x2),
       NE: (o, i) => o[i],
@@ -351,12 +356,7 @@ class CompiledApp {
       NP: (x0,x1) => { x0.volume = x1 },
       NQ: x0 => x0.assetManifest,
       O: o => o === undefined,
-      OB: (jsArray, jsArrayOffset, wasmArray, wasmArrayOffset, length) => {
-        const getValue = dartInstance.exports.$wasmI16ArrayGet;
-        for (let i = 0; i < length; i++) {
-          jsArray[jsArrayOffset + i] = getValue(wasmArray, wasmArrayOffset + i);
-        }
-      },
+      OB: x0 => new Uint16Array(x0),
       OC: (o, start, length) => new Int8Array(o.buffer, o.byteOffset + start, length),
       OD: (x0,x1) => x0.closest(x1),
       OE: o => o.length,
