@@ -54,6 +54,21 @@
   </style>
   <title>Zango</title>
   <link rel="manifest" href="manifest.json">
+  <!--
+    Les polices et les deux listes que l'app lit en s'ouvrant : le navigateur les demande tout de suite, en même temps
+    que le moteur, au lieu d'attendre que le moteur soit arrivé (une à deux secondes de gagnées sur un réseau lent).
+    Si on ajoute une police dans pubspec.yaml, l'ajouter ici aussi (`test/ouverture_rapide_test.dart` le vérifie). La dernière
+    est la petite police de la carte (elle vient avec flutter_map).
+  -->
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/FontManifest.json">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/AssetManifest.bin.json">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-Regular.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-Medium.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-SemiBold.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-Bold.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTitres-SemiBold.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoRepli-Regular.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/packages/flutter_map/lib/assets/fonts/icons/AttributionLayerInfoIcons.ttf">
 </head>
 <body>
   <!--
@@ -124,6 +139,6 @@
       setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 260);
     });
   </script>
-  <script src="flutter_bootstrap.js?v=dbeea1b627dbc9257e95" async></script>
+  <script src="flutter_bootstrap.js?v=c4ee2755773a2da1140e" async></script>
 </body>
 </html>
