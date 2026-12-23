@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/Zango-demo-/essai-animations/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <!-- La page fait la largeur du téléphone dès la première image (sinon l'ouverture s'affiche toute petite). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zango — la mode d'Abidjan">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Zango">
+  <link rel="apple-touch-icon" href="icons/Icon-iphone-180.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <!-- L'ouverture est toute rose (maquette, écran A01). Dès que l'app est prête, la barre du navigateur et le fond de la
+       page reprennent la couleur du mode du téléphone, blanc ou encre (voir le script plus bas). -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FF8AD0">
+  <style>
+    html, body { margin: 0; background: #FF8AD0; }
+    html.prete, html.prete body { background: #FFFFFF; }
+    @media (prefers-color-scheme: dark) { html.prete, html.prete body { background: #17131C; } }
+  </style>
+  <title>Zango — essai des animations</title>
+  <link rel="manifest" href="manifest.json">
+  <!--
+    Les polices et les deux listes que l'app lit en s'ouvrant : le navigateur les demande tout de suite, en même temps
+    que le moteur, au lieu d'attendre que le moteur soit arrivé (une à deux secondes de gagnées sur un réseau lent).
+    Si on ajoute une police dans pubspec.yaml, l'ajouter ici aussi (`test/ouverture_rapide_test.dart` le vérifie). La dernière
+    est la petite police de la carte (elle vient avec flutter_map).
+  -->
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/FontManifest.json">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/AssetManifest.bin.json">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-Regular.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-Medium.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-SemiBold.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-Bold.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTitres-SemiBold.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoRepli-Regular.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/packages/flutter_map/lib/assets/fonts/icons/AttributionLayerInfoIcons.ttf">
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <!--
+    Taille du texte : l'app suit le réglage de l'iPhone (Réglages > Affichage et luminosité > Taille du texte).
+    Safari ne le donne pas à Flutter ; on le lit avec la police système « -apple-system-body » (17 px = réglage normal),
+    puis on règle la taille de texte de la page (sa racine) : Flutter la reprend tout seul, et la suit quand elle change.
+    Ne fait rien ailleurs que sur iPhone / iPad (sur ordinateur, Flutter lit déjà la taille de texte du navigateur).
+  -->
+  <script>
+    (function () {
+      var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!iphone) return;
+      function suivreLaTailleDuTexte() {
+        try {
+          var sonde = document.createElement('span');
+          sonde.style.font = '-apple-system-body';
+          if (!sonde.style.font) return; // police non reconnue : on laisse tel quel
+          sonde.style.cssText += ';position:absolute;visibility:hidden;pointer-events:none';
+          sonde.textContent = 'x';
+          document.documentElement.appendChild(sonde);
+          var px = parseFloat(getComputedStyle(sonde).fontSize);
+          document.documentElement.removeChild(sonde);
+          if (px >= 10 && px <= 80) document.documentElement.style.fontSize = (16 * px / 17) + 'px';
+        } catch (e) {}
+      }
+      suivreLaTailleDuTexte();
+      // Au retour des Réglages (ou d'une autre appli), on relit.
+      document.addEventListener('visibilitychange', suivreLaTailleDuTexte);
+      window.addEventListener('pageshow', suivreLaTailleDuTexte);
+      window.addEventListener('focus', suivreLaTailleDuTexte);
+    })();
+  </script>
+  <!--
+    L'ouverture : le « o » d'encre au milieu du rose, la même image que `EcranOuverture` dans l'app (132 px), qui prend sa
+    place sans que rien ne bouge. Si le réseau est lent, trois points de couture s'allument dessous l'un après l'autre.
+  -->
+  <style>
+    #ouverture-zango { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #FF8AD0; pointer-events: none; transition: opacity .24s; }
+    #ouverture-zango svg { position: absolute; top: 50%; left: 50%; width: 132px; height: 132px; margin: -66px 0 0 -66px; }
+    #ouverture-zango div { position: absolute; top: calc(50% + 108px); left: 50%; width: 54px; height: 4px; margin-left: -27px; }
+    #ouverture-zango i { float: left; width: 10px; height: 4px; margin: 0 4px; border-radius: 2px; background: #17131C; opacity: .25; animation: couture 1.5s infinite steps(1); }
+    #ouverture-zango i:nth-child(2) { animation-delay: .5s; }
+    #ouverture-zango i:nth-child(3) { animation-delay: 1s; }
+    @keyframes couture { 0% { opacity: 1; } 33.3%, 100% { opacity: .25; } }
+    @media (prefers-reduced-motion: reduce) { #ouverture-zango { transition: none; } #ouverture-zango i { animation: none; } }
+  </style>
+  <div id="ouverture-zango" role="status" aria-label="Zango s’ouvre">
+    <svg viewBox="0 0 132 132" aria-hidden="true"><path fill="#17131C" fill-rule="evenodd" d="M66 0a66 66 0 1 0 0 132a66 66 0 1 0 0-132ZM33.37 57.75H98.63A33.66 33.66 0 1 1 33.37 57.75Z"/></svg>
+    <div><i></i><i></i><i></i></div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      document.documentElement.className = 'prete';
+      var sombre = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+      var barre = document.querySelector('meta[name="theme-color"]');
+      if (barre && barre.content.toUpperCase() === '#FF8AD0') barre.content = sombre ? '#17131C' : '#FFFFFF';
+      var o = document.getElementById('ouverture-zango');
+      if (!o) return;
+      o.style.opacity = 0;
+      setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 260);
+    });
+  </script>
+  <script src="flutter_bootstrap.js?v=3feac3cbfbc0fe88fcfe" async></script>
+</body>
+</html>
