@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zango</title><meta name="theme-color" content="#FF8AD0">
+<style>body{margin:0;background:#FF8AD0;font:600 20px system-ui,sans-serif;text-align:center;padding-top:40vh}a{color:#17131C}</style>
+<script>
+// Un lien vers une pièce qui n'a pas (ou plus) sa page : l'app s'ouvre au même endroit, et dit elle-même si elle est partie.
+var base = location.pathname.indexOf('/Zango-demo-/') === 0 ? '/Zango-demo-/' : '/';
+var p = /\/p\/([1-9][0-9]{0,8})\/?$/.exec(location.pathname), b = /\/b\/([0-9a-f-]{36})\/?$/.exec(location.pathname);
+var e = /[?&]e=([2-9A-HJ-NP-Z]{10})(&|$)/.exec(location.search);
+location.replace(base + (p ? '?piece=' + p[1] : b ? '?boutique=' + b[1] : '') + (e && p ? '&e=' + e[1] : ''));
+</script></head><body><a href="/Zango-demo-/">Ouvrir Zango</a></body></html>

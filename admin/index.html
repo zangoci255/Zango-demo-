@@ -53,6 +53,17 @@
     @media (prefers-color-scheme: dark) { html.prete, html.prete body { background: #17131C; } }
   </style>
   <title>Zango — Équipe</title>
+  <!-- Ce que WhatsApp montre sous le lien de Zango. L'adresse est la même que `adresseApp` (services/partage.dart). Une pièce et
+       une boutique ont leur propre page, avec leur photo (dossier `vitrine/` du dépôt). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZANGO">
+  <meta property="og:title" content="Zango, la mode d’Abidjan">
+  <meta property="og:description" content="De quoi bien vous habiller, au même endroit.">
+  <meta property="og:url" content="https://zangoci255.github.io/Zango-demo-/">
+  <meta property="og:image" content="https://zangoci255.github.io/Zango-demo-/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.json">
   <!--
     Les polices et les deux listes que l'app lit en s'ouvrant : le navigateur les demande tout de suite, en même temps
@@ -120,6 +131,7 @@
     #ouverture-zango i { float: left; width: 10px; height: 4px; margin: 0 4px; border-radius: 2px; background: #17131C; opacity: .25; animation: couture 1.5s infinite steps(1); }
     #ouverture-zango i:nth-child(2) { animation-delay: .5s; }
     #ouverture-zango i:nth-child(3) { animation-delay: 1s; }
+    #ouverture-zango img { position: absolute; bottom: calc(50% + 98px); left: 50%; border-radius: 26px; width: min(100vw - 40px, 460px, calc((50vh - 122px) * 1.9)); transform: translateX(-50%); }
     @keyframes couture { 0% { opacity: 1; } 33.3%, 100% { opacity: .25; } }
     @media (prefers-reduced-motion: reduce) { #ouverture-zango { transition: none; } #ouverture-zango i { animation: none; } }
   </style>
@@ -127,6 +139,17 @@
     <svg viewBox="0 0 132 132" aria-hidden="true"><path fill="#17131C" fill-rule="evenodd" d="M66 0a66 66 0 1 0 0 132a66 66 0 1 0 0-132ZM33.37 57.75H98.63A33.66 33.66 0 1 1 33.37 57.75Z"/></svg>
     <div><i></i><i></i><i></i></div>
   </div>
+  <!-- Un lien envoyé : la photo reçue sur WhatsApp reste à l'écran pendant que l'app arrive. Pas de photo : l'ouverture d'avant. -->
+  <script>
+    (function () {
+      var m = /[?&](?:piece=([1-9][0-9]{0,8})|boutique=([0-9a-f-]{36}))(&|$)/.exec(location.search);
+      if (!m) return;
+      var carte = new Image();
+      carte.alt = '';
+      carte.onload = function () { var o = document.getElementById('ouverture-zango'); if (o) o.appendChild(carte); };
+      carte.src = (m[1] ? 'p/' + m[1] : 'b/' + m[2]) + '/carte.jpg';
+    })();
+  </script>
   <script>
     window.addEventListener('flutter-first-frame', function () {
       document.documentElement.className = 'prete';
@@ -139,6 +162,6 @@
       setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 260);
     });
   </script>
-  <script src="flutter_bootstrap.js?v=5dcb06ff52" async></script>
+  <script src="flutter_bootstrap.js?v=0c4e814da7" async></script>
 </body>
 </html>

@@ -1,0 +1,40 @@
+# Les liens envoyés sur WhatsApp arrivent avec la photo de la pièce : une petite page par pièce et par boutique.
+# Lit seulement ce que tout le monde voit dans l'app (clé publique). Aucun secret ici. Voir liens/fabriquer.py.
+name: Les liens
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: liens
+  cancel-in-progress: false
+
+jobs:
+  liens:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pillow==13.0.0
+      - run: PYTHONDONTWRITEBYTECODE=1 /tmp/v/bin/python liens/fabriquer.py .
+      - name: Envoyer ce qui a changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A .
+          if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
+          git config user.name "Zango, les liens"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Pages des liens à jour"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          # Un envoi fait par ce robot ne relance pas la mise en ligne : on la demande.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
