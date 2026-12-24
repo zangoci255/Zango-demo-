@@ -43,10 +43,14 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <!-- L'ouverture est toute rose (maquette, écran A01). Dès que l'app est prête, la barre du navigateur et le fond de la
-       page reprennent la couleur du mode du téléphone, blanc ou encre (voir le script plus bas). -->
+  <!-- L'ouverture est toute rose (maquette, écran A01). Dès que l'app est prête, le fond de la page reprend la couleur du mode du
+       téléphone, blanc ou encre (voir le script plus bas). -->
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FF8AD0">
+  <!-- La barre du haut du téléphone (l'heure, la batterie) : blanche ou encre selon le mode, dès le départ. Sur un iPhone,
+       l'app posée sur l'écran d'accueil ne suit pas un changement fait après coup : avec du rose ici, la barre restait rose
+       au-dessus de toute l'app (vu sur l'iPhone de William, 24/12/2026). -->
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17131C">
   <style>
     html, body { margin: 0; background: #FF8AD0; }
     html.prete, html.prete body { background: #FFFFFF; }
@@ -153,15 +157,12 @@
   <script>
     window.addEventListener('flutter-first-frame', function () {
       document.documentElement.className = 'prete';
-      var sombre = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-      var barre = document.querySelector('meta[name="theme-color"]');
-      if (barre && barre.content.toUpperCase() === '#FF8AD0') barre.content = sombre ? '#17131C' : '#FFFFFF';
       var o = document.getElementById('ouverture-zango');
       if (!o) return;
       o.style.opacity = 0;
       setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 260);
     });
   </script>
-  <script src="flutter_bootstrap.js?v=0c4e814da7" async></script>
+  <script src="flutter_bootstrap.js?v=0a0c6ccb1e" async></script>
 </body>
 </html>
