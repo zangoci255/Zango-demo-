@@ -40,6 +40,9 @@
   <meta name="apple-mobile-web-app-title" content="Zango">
   <link rel="apple-touch-icon" href="icons/Icon-iphone-180.png">
 
+  <!-- La base de données (la même adresse que `supabaseUrl`, lib/config.dart) : on ouvre la ligne tout de suite, pendant que l'app arrive. -->
+  <link rel="preconnect" href="https://wkrywmocpbwrucsypoai.supabase.co" crossorigin>
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
@@ -75,15 +78,15 @@
     Si on ajoute une police dans pubspec.yaml, l'ajouter ici aussi (`test/ouverture_rapide_test.dart` le vérifie). La dernière
     est la petite police de la carte (elle vient avec flutter_map).
   -->
-  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/FontManifest.json">
-  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/AssetManifest.bin.json">
-  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-Regular.ttf">
-  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-Medium.ttf">
-  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-SemiBold.ttf">
-  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTexte-Bold.ttf">
-  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoTitres-SemiBold.ttf">
-  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/assets/fonts/ZangoRepli-Regular.ttf">
-  <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/packages/flutter_map/lib/assets/fonts/icons/AttributionLayerInfoIcons.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="fichiers-4add75a9be/assets/FontManifest.json">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="fichiers-4add75a9be/assets/AssetManifest.bin.json">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="fichiers-4add75a9be/assets/assets/fonts/ZangoTexte-Regular.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="fichiers-4add75a9be/assets/assets/fonts/ZangoTexte-Medium.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="fichiers-4add75a9be/assets/assets/fonts/ZangoTexte-SemiBold.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="fichiers-4add75a9be/assets/assets/fonts/ZangoTexte-Bold.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="fichiers-4add75a9be/assets/assets/fonts/ZangoTitres-SemiBold.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="fichiers-4add75a9be/assets/assets/fonts/ZangoRepli-Regular.ttf">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="fichiers-4add75a9be/assets/packages/flutter_map/lib/assets/fonts/icons/AttributionLayerInfoIcons.ttf">
 </head>
 <body>
   <!--
@@ -163,6 +166,41 @@
       setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 260);
     });
   </script>
-  <script src="flutter_bootstrap.js?v=a5f365f0d4b708974585" async></script>
+  <!--
+    L'app est à l'écran depuis trois secondes : on la garde sur le téléphone (garde.js), pour la rouvrir sans rien retélécharger, et
+    même sans réseau. Seulement sur le site en ligne, dont les adresses portent une empreinte (scripts/preparer_site.py), et pas dans l'espace équipe.
+  -->
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      if (!('serviceWorker' in navigator) || !document.querySelector('script[src*="flutter_bootstrap.js?v="]') || /\/admin\/$/.test(document.baseURI)) return;
+      setTimeout(function () {
+        navigator.serviceWorker.register('garde.js').then(function () { return navigator.serviceWorker.ready; }).then(function (garde) {
+          garde.active.postMessage({ garder: performance.getEntriesByType('resource').map(function (f) { return f.name; }) });
+        }).catch(function () {});
+      }, 3000);
+    });
+  </script>
+  <!--
+    Le réseau coupe pendant que l'app arrive : avant, l'écran rose restait là pour toujours. On recommence tout seul, dès que le
+    réseau revient ou au bout de quelques secondes, cinq fois au plus. Ce qui est déjà arrivé n'est pas retéléchargé.
+  -->
+  <script>
+    (function () {
+      var prete = false, prevu = false;
+      window.addEventListener('flutter-first-frame', function () { prete = true; try { sessionStorage.removeItem('zango-reessais'); } catch (e) {} });
+      function recommencer() {
+        if (prete || prevu) return;
+        var n;
+        try { n = Number(sessionStorage.getItem('zango-reessais') || 0); if (n >= 5) return; sessionStorage.setItem('zango-reessais', n + 1); } catch (e) { return; }
+        prevu = true;
+        var relancer = function () { if (!prete) location.reload(); };
+        if (navigator.onLine === false) window.addEventListener('online', relancer); else setTimeout(relancer, 3000 * (n + 1));
+      }
+      // Un fichier de l'app qui n'arrive pas (une image ou une police manquante ne compte pas).
+      window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') recommencer(); }, true);
+      window.addEventListener('unhandledrejection', function (e) { if (/fetch|import|load|network|wasm/i.test(String(e.reason && e.reason.message || e.reason))) recommencer(); });
+    })();
+  </script>
+  <script src="flutter_bootstrap.js?v=d43b44056c" async></script>
 </body>
 </html>
