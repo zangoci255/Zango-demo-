@@ -32,7 +32,7 @@ ADRESSE = os.environ.get('ADRESSE_APP', 'https://zangoci255.github.io/Zango-demo
 SUPABASE = os.environ.get('SUPABASE_URL', 'https://wkrywmocpbwrucsypoai.supabase.co')
 CLE = os.environ.get('SUPABASE_KEY', 'sb_publishable_EwEmshMGBQvIqMEf7So03Q_gFmY8AR8')  # publique, la même que dans l'app
 PHOTOS = f'{SUPABASE}/storage/v1/object/public/articles/'  # la base garde seulement le chemin, comme dans l'app (getPublicUrl)
-DESSIN = '2'  # à changer quand le dessin des cartes change : toutes sont refaites
+DESSIN = '3'  # à changer quand le dessin des cartes change : toutes sont refaites
 ROSE, ENCRE = '#FF8AD0', '#17131C'
 LARGE, HAUT = 1200, 630
 Image.MAX_IMAGE_PIXELS = 60_000_000
@@ -74,7 +74,7 @@ def simple(im):
     px, l, h = petite.load(), petite.width, petite.height
     cotes = [px[x, y] for y in range(h) for x in (0, 1, l - 2, l - 1)]
     couleur = tuple(sorted(c[k] for c in cotes)[len(cotes) // 2] for k in range(3))
-    if sum(max(abs(c[k] - couleur[k]) for k in range(3)) < 10 for c in cotes) >= 0.97 * len(cotes):
+    if sum(max(abs(c[k] - couleur[k]) for k in range(3)) < 10 for c in cotes) >= 0.6 * len(cotes):  # une manche peut toucher le bord
         fond = Image.new('RGB', (LARGE, HAUT), couleur)
         im = ImageOps.crop(im, round(im.width * 0.01) + 1)  # le bord d'une photo est souvent un peu sali : il se verrait
         # Le vide autour de la pièce s'en va, pour la montrer en grand.
